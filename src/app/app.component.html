@@ -1,0 +1,33 @@
+<mat-toolbar color="primary">
+  <mat-icon>menu_book</mat-icon>
+  <span class="app-title">Book &amp; Author Manager</span>
+  <span class="spacer"></span>
+
+  <a mat-button routerLink="/browse" routerLinkActive="active-link">
+    <mat-icon>public</mat-icon>
+    Browse
+  </a>
+
+  @if (authService.isLoggedIn()) {
+    <a mat-button routerLink="/books" routerLinkActive="active-link">
+      <mat-icon>book</mat-icon>
+      Books
+    </a>
+    <a mat-button routerLink="/authors" routerLinkActive="active-link">
+      <mat-icon>person</mat-icon>
+      Authors
+    </a>
+    <span class="username">{{ authService.usernameValue() }}</span>
+    <button mat-button (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+  } @else {
+    <a mat-button routerLink="/login" routerLinkActive="active-link">
+      <mat-icon>login</mat-icon>
+      Login
+    </a>
+  }
+</mat-toolbar>
+
+<router-outlet></router-outlet>

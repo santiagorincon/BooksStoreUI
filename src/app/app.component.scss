@@ -1,0 +1,25 @@
+.app-title {
+  margin-left: 8px;
+  font-weight: 500;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+a[mat-button] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.active-link {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.username {
+  margin: 0 8px;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}

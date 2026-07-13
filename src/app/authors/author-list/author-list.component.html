@@ -1,0 +1,57 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Authors</h1>
+    <a mat-raised-button color="primary" routerLink="/authors/new">
+      <mat-icon>add</mat-icon>
+      New Author
+    </a>
+  </div>
+
+  <mat-card>
+    @if (authors.length > 0) {
+      <table mat-table [dataSource]="authors">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Name</th>
+          <td mat-cell *matCellDef="let author">{{ author.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="bookCount">
+          <th mat-header-cell *matHeaderCellDef>Books</th>
+          <td mat-cell *matCellDef="let author">{{ bookCountFor(author.id) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let author">
+            <div class="actions-cell">
+              <button
+                mat-icon-button
+                color="primary"
+                matTooltip="Edit"
+                [routerLink]="['/authors', author.id, 'edit']"
+              >
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                color="warn"
+                matTooltip="Delete"
+                (click)="deleteAuthor(author.id)"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    } @else {
+      <div class="empty-state">
+        <mat-icon>person_off</mat-icon>
+        <p>No authors yet. Click "New Author" to add one.</p>
+      </div>
+    }
+  </mat-card>
+</div>

@@ -1,0 +1,49 @@
+<div class="page-container">
+  <h1>{{ isEditMode ? 'Edit Book' : 'New Book' }}</h1>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Title</mat-label>
+          <input matInput formControlName="title" placeholder="e.g. The Great Gatsby" />
+          @if (form.controls.title.hasError('required')) {
+            <mat-error>Title is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Author</mat-label>
+          <mat-select formControlName="authorId">
+            @for (author of authors; track author.id) {
+              <mat-option [value]="author.id">{{ author.name }}</mat-option>
+            }
+          </mat-select>
+          @if (form.controls.authorId.hasError('required')) {
+            <mat-error>Please select an author</mat-error>
+          }
+          @if (authors.length === 0) {
+            <mat-hint>No authors available yet. <a routerLink="/authors/new">Create one first</a>.</mat-hint>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Release Date</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="releaseDate" />
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          @if (form.controls.releaseDate.hasError('required')) {
+            <mat-error>Release date is required</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="cancel()">Cancel</button>
+          <button mat-raised-button color="primary" type="submit">
+            {{ isEditMode ? 'Save Changes' : 'Create Book' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
